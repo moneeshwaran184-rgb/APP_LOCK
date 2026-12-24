@@ -1,0 +1,1 @@
+<resources><string name="service_description">QuietLock observes app window changes to request authentication for apps you select. It does not read screen content. You can disable it in Android settings at any time.</string></resources>

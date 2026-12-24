@@ -1,0 +1,4 @@
+Google BoringSSL
+https://github.com/google/boringssl
+Commit 9ad24e37bd811266de61a78e96e79b115c74ce1a
+Used only for standard PBKDF2-HMAC-SHA256 through the public library API.
