@@ -18,7 +18,7 @@ PIN verification uses salted PBKDF2-HMAC-SHA256 with 210,000 iterations, with th
 
 Recovery uses an enrolled biometric to regain access. PIN changes still require the current PIN. If the PIN is lost, clear QuietLock storage in Android app settings and set up again. This deliberately removes all app selections and protection. There is no hidden recovery bypass or remote recovery service.
 
-Monitoring uses window-state accessibility events, with no screen-content retrieval, continuous polling, networking, ads or analytics. Small app icons load on a background thread. Lazy lists limit screen rendering work. No performance numbers are claimed without measurements on hardware.
+Monitoring uses window-state accessibility events, with no screen-content retrieval, continuous polling, ads or analytics. Small app icons load on a background thread. Lazy lists limit screen rendering work. Optional HTTPS update checks run only after unlocking QuietLock in the background at most once every 24 hours (configurable in Settings via "Check for updates automatically" and "Check for updates"). Configure the hosted `version.json` URL via `-PquietlockUpdateUrl=https://your-domain/version.json` when building releases. When offline or when a user chooses Later, QuietLock continues functioning indefinitely with its installed version. No performance numbers are claimed without measurements on hardware.
 
 ## Boundaries
 

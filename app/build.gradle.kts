@@ -1,15 +1,24 @@
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id("org.jetbrains.kotlin.plugin.compose") }
+val updateMetadataUrl = (project.findProperty("quietlockUpdateUrl") as? String)
+ ?: "https://example.com/version.json"
+
 android {
  namespace = "dev.quietlock"
  compileSdk = 35
  ndkVersion = "27.2.12479018"
- defaultConfig { applicationId = "dev.quietlock"; minSdk = 26; targetSdk = 35; versionCode = 1; versionName = "1.0"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
  defaultConfig {
+  applicationId = "dev.quietlock"
+  minSdk = 26
+  targetSdk = 35
+  versionCode = 1
+  versionName = "1.0"
+  testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+  buildConfigField("String", "UPDATE_METADATA_URL", "\"${updateMetadataUrl.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
   ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
   externalNativeBuild { cmake { arguments += listOf("-DCMAKE_BUILD_TYPE=Release", "-DANDROID_STL=c++_static", "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"); targets += "quietlock_pin" } }
  }
  externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt"); version = "3.22.1" } }
- buildFeatures { compose = true }
+ buildFeatures { compose = true; buildConfig = true }
  compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
  kotlinOptions { jvmTarget = "17" }
  buildTypes {
